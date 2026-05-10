@@ -8,7 +8,7 @@ Built using a modular FastAPI backend and an interactive Streamlit frontend.
 
 # 🏗 Architecture Diagram
 
-![Architecture Diagram](./architecture.png)
+![Architecture Diagram](./architecture2.png)
 
 **Key Flow:**
 1. **Query Rewriter** → Resolves pronouns and context from chat history
