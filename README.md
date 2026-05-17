@@ -314,7 +314,7 @@ The following test queries were used to validate routing accuracy and orchestrat
 
 ---
 
-# 📸 Screenshots
+# Screenshots
 
 ## 1. Main Conversational Interface
 
