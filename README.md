@@ -6,7 +6,7 @@ Built using a modular FastAPI backend and an interactive Streamlit frontend.
 
 ---
 
-# 🏗 Architecture Diagram
+# Architecture Diagram
 
 ![Architecture Diagram](./architecture2.png)
 
@@ -19,12 +19,12 @@ Built using a modular FastAPI backend and an interactive Streamlit frontend.
 
 ---
 
-# 🚀 Overview
+# Overview
 
 Traditional chatbot systems often rely on a single prompt pipeline for every type of query. This project was designed to instead simulate a lightweight AI orchestration system where different agents specialize in different responsibilities.
 
 ---
-## 🧠 Key Design Decisions
+## Key Design Decisions
 
 - **Hybrid Routing (My Strongest Feature)**  
   LLM-based classification + vector similarity threshold (`should_use_rag()`). This avoids the common pitfall of *always calling RAG*, saving tokens and reducing irrelevant context noise.
@@ -39,7 +39,7 @@ Traditional chatbot systems often rely on a single prompt pipeline for every typ
   The Streamlit UI shows exactly which agent was used, the retrieval score, and the actual chunks retrieved — building trust with the user.
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ## Backend
 - FastAPI
@@ -57,7 +57,7 @@ Traditional chatbot systems often rely on a single prompt pipeline for every typ
 
 ---
 
-# 🧠 System Architecture
+# System Architecture
 
 The system is divided into specialized layers:
 
@@ -125,7 +125,7 @@ This agent directly interacts with the LLM through OpenRouter.
 
 ---
 
-# 🔍 Conditional RAG + Query Rewriting
+# Conditional RAG + Query Rewriting
 
 The coordinator avoids unnecessary RAG calls by combining LLM classification with a FAISS similarity score check (`should_use_rag()`). If the top retrieval score exceeds `SIMILARITY_THRESHOLD`, the query is rerouted to the General Agent — preventing irrelevant context from polluting the prompt.
 
@@ -133,7 +133,7 @@ Follow-up queries (e.g. *"Explain it more simply"*) are rewritten into standalon
 
 ---
 
-# ⚖️ Design Decisions & Tradeoffs
+# Design Decisions & Tradeoffs
 
 ## Why Multi-Agent Architecture?
 Separating responsibilities into specialized agents improves:
@@ -195,7 +195,7 @@ Future versions could integrate native tool-calling APIs for stronger reliabilit
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 - **Mock Web Search** — The web search tool returns pre-defined static responses. It does not perform real-time internet searches. A production version would integrate a live search API such as SerpAPI or Tavily.
 
@@ -209,7 +209,7 @@ Future versions could integrate native tool-calling APIs for stronger reliabilit
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```bash
 project/
@@ -233,7 +233,7 @@ project/
 
 ---
 
-# ⚙️ Setup Instructions
+# Setup Instructions
 
 ## 1. Clone Repository
 
@@ -299,7 +299,7 @@ streamlit run frontend/streamlit_app.py
 
 ---
 
-# 🧪 Evaluation Dataset
+# Evaluation Dataset
 
 The following test queries were used to validate routing accuracy and orchestration behavior.
 
